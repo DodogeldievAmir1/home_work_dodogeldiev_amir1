@@ -1,18 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Список задач</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h1>Список задач</h1>
-
-    {% for task in tasks %}
-        <div>
-            <h3>{{ task.description }}</h3>
-            <p>{{ task.status }}</p>
-            <p>{{ task.due_date }}</p>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Список задач</h1>
+            <a href="/create/" class="btn btn-primary">Добавить задачу</a>
         </div>
-    {% endfor %}
+        {% for task in tasks %}
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title">{{ task.description }}</h4>
+                    <p class="mb-2"><strong>Статус:</strong>{{ task.status }}</p>
+                    <p class="mb-3"><strong>Выполнить до:</strong>{{ task.deadline }}</p>
+                    <a href="/delete/{{ task.id }}/" class="btn btn-danger btn-sm">Удалить</a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="alert alert-secondary">Задач пока нет</div>
+        {% endfor %}
+    </div>
 </body>
 </html>
