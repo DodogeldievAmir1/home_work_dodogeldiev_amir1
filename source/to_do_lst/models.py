@@ -8,7 +8,10 @@ class Task(models.Model):
 
     status = models.CharField(max_length=50, choices=STATUS_CHOICES, default='new')
 
-    deadline = models.DateField(null=True, blank=True)
+    deadline = models.DateField(null=True, blank=True, verbose_name='Дата выполнения')
+
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="Дата редактирования")
 
     def __str__(self):
         return self.description
