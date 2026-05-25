@@ -2,4 +2,28 @@ from django.contrib import admin
 from .models import Task
 
 
-admin.site.register(Task)
+class TaskAdmin(admin.ModelAdmin):
+
+    list_display = [
+        'id',
+        'description',
+        'status',
+        'deadline',
+        'created_at',
+        'updated_at',
+    ]
+
+    list_filter = ['status', 'deadline']
+    search_fields = ['description']
+
+    fields = [
+        'description',
+        'status',
+        'deadline',
+        'created_at',
+        'updated_at',
+    ]
+
+    readonly_fields = ['created_at', 'updated_at',]
+
+admin.site.register(Task, TaskAdmin)
