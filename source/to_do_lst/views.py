@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 
 from .models import Task
 
@@ -23,3 +23,7 @@ def delete_task(request, pk):
     Task.objects.get(pk=pk).delete()
     return redirect('list')
 
+def detail_page(request, pk):
+    task = get_object_or_404(Task, pk=pk)
+    context = {'task': task}
+    return render(request, 'view.html', context)
