@@ -15,12 +15,10 @@ def create_task(request):
             status=request.POST.get('status'),
             deadline=request.POST.get('deadline')
         )
-        return redirect('/')
+        return redirect('list')
     return render(request, 'create_task.html')
 
-def delete_task(request):
-    task_id = request.GET.get('id')
-    task = Task.objects.get(id=task_id)
-    task.delete()
-    return redirect('/')
+def delete_task(request, pk):
+    Task.objects.get(pk=pk).delete()
+    return redirect('list')
 
