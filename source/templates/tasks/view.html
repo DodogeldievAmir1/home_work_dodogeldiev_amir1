@@ -5,12 +5,37 @@
         <div class="card shadow-sm">
             <div class="card-body">
                 <h2>{{ task.description }}</h2>
-                <p><strong>Статус:</strong> {{ task.get_status_display }}</p>
-                <p><strong>Дата выполнения:</strong> {{ task.deadline }}</p>
-                <p><strong>Дата создания:</strong> {{ task.created_at }}</p>
+                <p><strong>Статус:</strong>  {{ task.get_status_display }}</p>
+                <p><strong>Дата выполнения: </strong>  {% if task.deadline %} {{ task.deadline }} {% else %}  Не указано{% endif %}</p>
+                <p><strong>Дата создания:</strong>  {{ task.created_at }}</p>
                 <p><strong>Подробное описание:</strong></p>
                 <p style="white-space: pre-wrap;">{{ task.detailed_description }}</p>
-                <a href="{% url 'list' %}" class="btn btn-secondary">Назад</a>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'list' %}" class="btn btn-secondary">Назад</a>
+                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                        Удалить
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deleteModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Подтверждение удаления</h5>
+                </div>
+                <div class="modal-body">
+                    <p>Вы уверены, что хотите удалить задачу <strong>{{ task.description }}</strong>?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <form method="post" action="{% url 'delete_task' task.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">Удалить</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
