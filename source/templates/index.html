@@ -9,10 +9,13 @@
             <div class="card mb-3 shadow-sm">
                 <div class="card-body">
                     <h4 class="card-title">{{ task.description }}</h4>
-                    <p class="mb-2"><strong>Статус:</strong>{{ task.status }}</p>
+                    <p class="mb-2"><strong>Статус:</strong>{{ task.get_status_display }}</p>
                     <p class="mb-3"><strong>Выполнить до:</strong>{{ task.deadline }}</p>
-                    <a href="{% url 'delete_task' task.id %}" class="btn btn-danger btn-sm">Удалить</a>
-                    <a href="{% url 'detail' task.id %}" class="btn btn-success btn-sm">Подробнее</a>
+                    <form method="post" action="{% url 'delete_task' task.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                        <a href="{% url 'detail' task.id %}" class="btn btn-success btn-sm">Подробнее</a>
+                    </form>
                 </div>
             </div>
         {% empty %}

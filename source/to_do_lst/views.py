@@ -17,10 +17,13 @@ def create_task(request):
             deadline=request.POST.get('deadline')
         )
         return redirect('list')
-    return render(request, 'create_task.html')
+    context = {'status_choices': Task.STATUS_CHOICES}
+    return render(request, 'create_task.html', context)
 
 def delete_task(request, pk):
-    Task.objects.get(pk=pk).delete()
+    task = get_object_or_404(Task, pk=pk)
+    if request.method == 'POST':
+        task.delete()
     return redirect('list')
 
 def detail_page(request, pk):

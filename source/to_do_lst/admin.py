@@ -18,6 +18,7 @@ class TaskAdmin(admin.ModelAdmin):
 
     fields = [
         'description',
+        'detailed_description',
         'status',
         'deadline',
         'created_at',
