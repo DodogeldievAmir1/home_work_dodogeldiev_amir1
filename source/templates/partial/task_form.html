@@ -1,0 +1,28 @@
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3"><label class="form-label">Описание задачи</label>
+        <input value="{{ task.description }}" type="text" name="description" class="form-control {% if errors.description %}is-invalid{% endif %}">
+        <p class="text-danger">{{ errors.description }}</p>
+    </div>
+    <div class="mb-3"><label class="form-label">Подробное описание</label>
+        <input value="{{ task.detailed_description }}" type="text" name="detailed_description" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Статус</label>
+        <select name="status" class="form-select">
+            {% for value, label in status_choices %}
+                <option value="{{ value }}"
+                        {% if value == task.status %}selected{% endif %}>{{ label }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="mb-4">
+        <label class="form-label">Дата выполнения</label>
+        <input value="{{ task.deadline }}" type="date" name="deadline" class="form-control">
+    </div>
+    <div class="d-flex justify-content-between">
+        <a href="{% url 'list' %}" class="btn btn-secondary">Назад</a>
+        <button type="submit" class="btn btn-success">{{ button_text }}</button>
+    </div>
+</form>
