@@ -4,9 +4,9 @@ from django.db import models
 class Task(models.Model):
     STATUS_CHOICES = [('new', 'Новая'), ('in_progress', 'В процессе'), ('done', 'Сделано'),]
 
-    description = models.TextField()
+    description = models.TextField(verbose_name='Описание')
 
-    detailed_description = models.TextField(blank=True)
+    detailed_description = models.TextField(null=True, blank=True, verbose_name='Подробное описание')
 
     status = models.CharField(max_length=50, choices=STATUS_CHOICES, default='new')
 
