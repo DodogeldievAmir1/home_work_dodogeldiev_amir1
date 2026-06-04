@@ -11,11 +11,14 @@
                     <h4 class="card-title">{{ task.description }}</h4>
                     <p class="mb-2"><strong>Статус:</strong>{{ task.get_status_display }}</p>
                     <p class="mb-3"><strong>Выполнить до:</strong>{{ task.deadline }}</p>
-                    <form method="post" action="{% url 'delete_task' task.id %}">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'update' task.id %}" class="btn btn-primary btn-sm">Редактировать</a>
+                        <form method="post" action="{% url 'delete_task' task.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                        </form>
                         <a href="{% url 'detail' task.id %}" class="btn btn-success btn-sm">Подробнее</a>
-                    </form>
+                    </div>
                 </div>
             </div>
         {% empty %}

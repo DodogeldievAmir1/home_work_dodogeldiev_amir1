@@ -30,3 +30,15 @@ def detail_page(request, pk):
     task = get_object_or_404(Task, pk=pk)
     context = {'task': task}
     return render(request, 'view.html', context)
+
+def update_task(request, pk):
+    task = get_object_or_404(Task, pk=pk)
+    if request.method == 'POST':
+        task.description = request.POST.get('description')
+        task.detailed_description = request.POST.get('detailed_description')
+        task.status = request.POST.get('status')
+        task.deadline = request.POST.get('deadline')
+        task.save()
+        return redirect('list')
+    context = {'task': task, 'status_choices': Task.STATUS_CHOICES}
+    return render(request, 'update.html', context)
