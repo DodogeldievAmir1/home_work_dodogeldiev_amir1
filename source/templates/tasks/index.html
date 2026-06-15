@@ -8,9 +8,9 @@
                 <div class="col">
                     <div class="card h-100 shadow-sm">
                         <div class="card-body d-flex flex-column">
-                            <h5 class="card-title">{{ task.description }}</h5>
-                            <p class="mb-2"><strong>Статус:</strong> {{ task.get_status_display }}</p>
-                            <p class="mb-3"><strong>Выполнить до:</strong> {% if task.deadline %}{{ task.deadline }}{% else %}Не указано{% endif %}</p>
+                            <h5 class="card-title">{{ task.summary }}</h5>
+                            <p class="mb-2"><strong>Статус:</strong> {{ task.status }}</p>
+                            <p class="mb-3"><strong>Тип:</strong> {{ task.type }}</p>
                             <div class="d-flex gap-2 mt-auto">
                                 <a href="{% url 'update' task.id %}" class="btn btn-primary btn-sm">Редактировать</a>
                                 <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal{{ task.id }}">Удалить</button>
@@ -27,7 +27,7 @@
                                 <h5 class="modal-title">Подтверждение удаления</h5>
                             </div>
                             <div class="modal-body">
-                                <p>Вы уверены, что хотите удалить <strong>{{ task.description }}</strong>?</p>
+                                <p>Вы уверены, что хотите удалить <strong>{{ task.summary }}</strong>?</p>
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
@@ -40,7 +40,7 @@
                     </div>
                 </div>
             {% empty %}
-                <div class="alert alert-secondary">Задач пока нет</div>
+                <div class="alert alert-secondary w-100">Задач пока нет</div>
             {% endfor %}
         </div>
     </div>

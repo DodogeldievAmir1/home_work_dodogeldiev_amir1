@@ -4,12 +4,12 @@
     <div class="container mt-5">
         <div class="card shadow-sm">
             <div class="card-body">
-                <h2>{{ task.description }}</h2>
-                <p><strong>Статус:</strong>  {{ task.get_status_display }}</p>
-                <p><strong>Дата выполнения: </strong>  {% if task.deadline %} {{ task.deadline }} {% else %}  Не указано{% endif %}</p>
+                <h2>{{ task.summary }}</h2>
+                <p><strong>Статус:</strong>  {{ task.status }}</p>
                 <p><strong>Дата создания:</strong>  {{ task.created_at }}</p>
+                <p><strong>Последнее редактирование:</strong>  {{ task.updated_at }}</p>
                 <p><strong>Подробное описание:</strong></p>
-                <p style="white-space: pre-wrap;">{{ task.detailed_description }}</p>
+                <p style="white-space: pre-wrap;">{{ task.description }}</p>
                 <div class="d-flex gap-2">
                     <a href="{% url 'list' %}" class="btn btn-secondary">Назад</a>
                     <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
@@ -27,7 +27,7 @@
                     <h5 class="modal-title">Подтверждение удаления</h5>
                 </div>
                 <div class="modal-body">
-                    <p>Вы уверены, что хотите удалить задачу <strong>{{ task.description }}</strong>?</p>
+                    <p>Вы уверены, что хотите удалить задачу <strong>{{ task.summary }}</strong>?</p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
