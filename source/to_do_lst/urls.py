@@ -1,11 +1,11 @@
 from django.urls import path
-from .views import task_list, create_task, delete_task, detail_page, update_task
+from .views import TaskListView, TaskCreateView, TaskDeleteView, TaskDetailView, TaskUpdateView
 
 
 urlpatterns = [
-    path('', task_list, name='list'),
-    path('create/', create_task, name='create_task'),
-    path('delete/<int:pk>/', delete_task, name='delete_task'),
-    path('task/<int:pk>/', detail_page, name='detail'),
-    path('update/<int:pk>/', update_task, name='update'),
+    path('', TaskListView.as_view(), name='list'),
+    path('create/', TaskCreateView.as_view(), name='create_task'),
+    path('delete/<int:pk>/', TaskDeleteView.as_view(), name='delete_task'),
+    path('task/<int:pk>/', TaskDetailView.as_view(), name='detail'),
+    path('update/<int:pk>/', TaskUpdateView.as_view(), name='update'),
 ]
