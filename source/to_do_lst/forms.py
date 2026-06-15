@@ -1,5 +1,5 @@
 from django import forms
-from .models import Task
+from .models import Task, Type, Status
 
 
 class TaskForm(forms.ModelForm):
@@ -9,6 +9,15 @@ class TaskForm(forms.ModelForm):
             'required': 'Краткое описание не должно быть пустым!',
         },
         widget=forms.TextInput(attrs={'class': 'form-control'})
+    )
+
+    type = forms.ModelChoiceField(
+        queryset=Type.objects.all(),
+        widget=forms.Select(attrs={'class': 'form-select'}))
+
+    status = forms.ModelChoiceField(
+        queryset=Status.objects.all(),
+        widget=forms.Select(attrs={'class': 'form-select'})
     )
 
     class Meta:
