@@ -6,7 +6,7 @@ class Task(BaseModel):
     summary = models.CharField(max_length=255, verbose_name='Краткое описание')
     description = models.TextField(null=True, blank=True, verbose_name='Полное описание')
     status = models.ForeignKey('to_do_lst.Status', on_delete=models.PROTECT, related_name='tasks', verbose_name='Статус')
-    type = models.ForeignKey('to_do_lst.Type', on_delete=models.PROTECT, related_name='tasks', verbose_name='Тип')
+    types = models.ManyToManyField('to_do_lst.Type', related_name='tasks', verbose_name='Типы', blank=True)
 
     class Meta:
         verbose_name = 'Задача'

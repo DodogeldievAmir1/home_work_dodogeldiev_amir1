@@ -6,6 +6,11 @@
             <div class="card-body">
                 <h2>{{ task.summary }}</h2>
                 <p><strong>Статус:</strong>  {{ task.status }}</p>
+                <p><strong>Тип:</strong>
+                    {% for type in task.types.all %}
+                        {{ type.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
                 <p><strong>Дата создания:</strong>  {{ task.created_at }}</p>
                 <p><strong>Последнее редактирование:</strong>  {{ task.updated_at }}</p>
                 <p><strong>Подробное описание:</strong></p>

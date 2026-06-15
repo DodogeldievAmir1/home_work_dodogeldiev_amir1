@@ -11,9 +11,11 @@ class TaskForm(forms.ModelForm):
         widget=forms.TextInput(attrs={'class': 'form-control'})
     )
 
-    type = forms.ModelChoiceField(
+    types = forms.ModelMultipleChoiceField(
         queryset=Type.objects.all(),
-        widget=forms.Select(attrs={'class': 'form-select'}))
+        widget=forms.CheckboxSelectMultiple(),
+        label='Типы'
+    )
 
     status = forms.ModelChoiceField(
         queryset=Status.objects.all(),
@@ -22,14 +24,14 @@ class TaskForm(forms.ModelForm):
 
     class Meta:
         model = Task
-        fields = ['summary', 'description', 'status', 'type']
+        fields = ['summary', 'description', 'status', 'types']
         widgets = {
             'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
             'status': forms.Select(attrs={'class': 'form-select'}),
-            'type': forms.Select(attrs={'class': 'form-select'}),
         }
+
         labels = {
             'description': 'Полное описание',
             'status': 'Статус',
-            'type': 'Тип',
+            'types': 'Тип',
         }
