@@ -1,30 +1,27 @@
 from django.contrib import admin
-from .models import Task
+from to_do_lst.models import Task, Status, Type
 
 
 class TaskAdmin(admin.ModelAdmin):
+    list_display = ['id', 'summary', 'status', 'type', 'created_at', 'updated_at']
+    list_filter = ['status', 'type']
+    search_fields = ['summary']
+    fields = ['summary', 'description', 'status', 'type', 'created_at', 'updated_at']
+    readonly_fields = ['created_at', 'updated_at']
 
-    list_display = [
-        'id',
-        'description',
-        'status',
-        'deadline',
-        'created_at',
-        'updated_at',
-    ]
 
-    list_filter = ['status', 'deadline']
-    search_fields = ['description']
+class StatusAdmin(admin.ModelAdmin):
+    list_display = ['id', 'name', 'created_at', 'updated_at']
+    search_fields = ['name']
+    fields = ['name']
 
-    fields = [
-        'description',
-        'detailed_description',
-        'status',
-        'deadline',
-        'created_at',
-        'updated_at',
-    ]
 
-    readonly_fields = ['created_at', 'updated_at',]
+class TypeAdmin(admin.ModelAdmin):
+    list_display = ['id', 'name', 'created_at', 'updated_at']
+    search_fields = ['name']
+    fields = ['name']
+
 
 admin.site.register(Task, TaskAdmin)
+admin.site.register(Status, StatusAdmin)
+admin.site.register(Type, TypeAdmin)
