@@ -51,10 +51,14 @@ class TaskUpdateView(View):
         if form.is_valid():
             form.save()
             return redirect('detail', pk=self.task.pk)
-        context = {'form': form, 'button_type': 'Сохранить'}
+        context = {'form': form, 'button_text': 'Сохранить'}
         return render(request, 'tasks/update.html', context)
 
 class TaskDeleteView(View):
+    def get(self, request, pk):
+        task = get_object_or_404(Task, pk=pk)
+        return render(request, 'tasks/delete.html', {'task': task})
+
     def post(self, request, pk):
         task = get_object_or_404(Task, pk=pk)
         task.delete()
