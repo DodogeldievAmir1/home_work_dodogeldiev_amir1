@@ -1,0 +1,36 @@
+Импорты:
+from django.db.models import Q, Count, F
+from django.utils import timezone
+from datetime import timedelta
+from to_do_lst.models import Task, Type, Status
+
+
+1. Закрытые задачи за последний месяц (по дате последнего обновления)
+last_month = timezone.now() - timedelta(days=30)
+Task.objects.filter(status__name='Выполнено', updated_at__gte=last_month)
+
+
+2. Задачи с одним из двух статусов И одним из двух типов
+Task.objects.filter(
+    Q(status__name='Новый') | Q(status__name='В процессе'),
+    Q(types__name='Задача') | Q(types__name='Ошибка')
+).distinct()
+
+
+3. Не закрытые задачи у которых "bug" в названии или тип "Ошибка"
+Task.objects.filter(
+    ~Q(status__name='Выполнено'),
+    Q(summary__icontains='bug') | Q(types__name='Ошибка')
+).distinct()
+
+
+4. Для всех задач только id, название, тип и статус
+Task.objects.values('id', 'summary', 'types__name', 'status__name')
+
+
+5. Задачи где краткое описание совпадает с полным
+Task.objects.filter(summary=F('description'))
+
+
+6. Количество задач по каждому типу
+Type.objects.annotate(count=Count('tasks')).values('name', 'count')
