@@ -1,5 +1,5 @@
 from django.contrib import admin
-from to_do_lst.models import Task, Status, Type
+from to_do_lst.models import Task, Status, Type, Project
 
 
 class TaskAdmin(admin.ModelAdmin):
@@ -21,7 +21,13 @@ class TypeAdmin(admin.ModelAdmin):
     search_fields = ['name']
     fields = ['name']
 
+class ProjectAdmin(admin.ModelAdmin):
+    list_display = ['id', 'name', 'start_date', 'end_date', 'created_at']
+    search_fields = ['name', 'description']
+    fields = ['name', 'description', 'start_date', 'end_date']
+
 
 admin.site.register(Task, TaskAdmin)
 admin.site.register(Status, StatusAdmin)
 admin.site.register(Type, TypeAdmin)
+admin.site.register(Project, ProjectAdmin)
