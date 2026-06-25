@@ -5,19 +5,23 @@
         <div class="card shadow-sm">
             <div class="card-body">
                 <h2>{{ task.summary }}</h2>
-                <p><strong>Статус:</strong>  {{ task.status }}</p>
+                <p><strong>Статус:</strong> {{ task.status }}</p>
                 <p><strong>Тип:</strong>
                     {% for type in task.types.all %}
                         {{ type.name }}{% if not forloop.last %}, {% endif %}
                     {% endfor %}
                 </p>
-                <p><strong>Дата создания:</strong>  {{ task.created_at }}</p>
-                <p><strong>Последнее редактирование:</strong>  {{ task.updated_at }}</p>
+                <p><strong>Проект:</strong>
+                    <a href="{% url 'project_detail' task.project.pk %}">{{ task.project.name }}</a>
+                </p>
+                <p><strong>Дата создания:</strong> {{ task.created_at }}</p>
+                <p><strong>Последнее редактирование:</strong> {{ task.updated_at }}</p>
                 <p><strong>Подробное описание:</strong></p>
                 <p style="white-space: pre-wrap;">{{ task.description }}</p>
                 <div class="d-flex gap-2">
-                    <a href="{% url 'project_list' %}" class="btn btn-secondary">Назад</a>
-                    <a href="{% url 'task_delete' task.id %}" class="btn btn-danger">Удалить</a>
+                    <a href="{% url 'project_detail' task.project.pk %}" class="btn btn-secondary">Назад</a>
+                    <a href="{% url 'task_update' task.pk %}" class="btn btn-primary">Редактировать</a>
+                    <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger">Удалить</a>
                 </div>
             </div>
         </div>

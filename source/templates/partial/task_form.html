@@ -2,7 +2,7 @@
     {% csrf_token %}
     {{ form.as_p }}
     <div class="d-flex justify-content-between mt-3">
-        <a href="{% url 'list' %}" class="btn btn-secondary">Назад</a>
-        <button type="submit" class="btn btn-success">{{ button_text }}</button>
+        <a href="{% url 'project_detail' task.project.pk %}" class="btn btn-secondary">Назад</a>
+        <button type="submit" class="btn btn-success">Сохранить</button>
     </div>
 </form>
