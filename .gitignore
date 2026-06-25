@@ -3,7 +3,7 @@ venv
 virtualenv
 __pycache__
 *.pyc
-.idea
+*.idea
 .vscode
 *.log
 uploads
