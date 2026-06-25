@@ -1,0 +1,33 @@
+<div class="d-flex justify-content-center align-items-center gap-2 my-3">
+    <a href="?{% if query %}{{ query }}&{% endif %}page=1"
+       class="btn btn-outline-primary btn-sm">&laquo; В начало</a>
+
+    {% if page_obj.has_previous %}
+        <a href="?{% if query %}{{ query }}&{% endif %}page={{ page_obj.previous_page_number }}"
+           class="btn btn-outline-primary btn-sm">Назад</a>
+    {% else %}
+        <span class="btn btn-outline-secondary btn-sm disabled">Назад</span>
+    {% endif %}
+
+    <form method="get" class="d-inline">
+        {% if search %}
+            <input type="hidden" name="search" value="{{ search }}">
+        {% endif %}
+        <label class="mb-0">
+            Страница
+            <input type="text" name="page" value="{{ page_obj.number }}"
+                   style="width: 50px;" class="form-control d-inline text-center p-1">
+            из {{ page_obj.paginator.num_pages }}
+        </label>
+    </form>
+
+    {% if page_obj.has_next %}
+        <a href="?{% if query %}{{ query }}&{% endif %}page={{ page_obj.next_page_number }}"
+           class="btn btn-outline-primary btn-sm">Далее</a>
+    {% else %}
+        <span class="btn btn-outline-secondary btn-sm disabled">Далее</span>
+    {% endif %}
+
+    <a href="?{% if query %}{{ query }}&{% endif %}page={{ page_obj.paginator.num_pages }}"
+       class="btn btn-outline-primary btn-sm">В конец &raquo;</a>
+</div>

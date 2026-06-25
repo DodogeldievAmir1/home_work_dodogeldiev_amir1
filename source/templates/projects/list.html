@@ -1,0 +1,46 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Проекты</h1>
+            <a href="#" class="btn btn-success">Создать проект</a>
+        </div>
+
+        <form action="" method="GET" class="d-flex gap-2 mb-4">
+            {{ form.search }}
+            <button type="submit" class="btn btn-primary">Найти</button>
+            {% if search %}
+                <a href="{% url 'project_list' %}" class="btn btn-secondary">Сбросить</a>
+            {% endif %}
+        </form>
+
+        {% if is_paginated %}
+            {% include 'partial/pagination.html' %}
+        {% endif %}
+
+        {% for project in projects %}
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ project.name }}</h5>
+                    <p class="card-text">{{ project.description }}</p>
+                    <p class="mb-1"><strong>Дата начала:</strong> {{ project.start_date }}</p>
+                    {% if project.end_date %}
+                        <p class="mb-2"><strong>Дата окончания:</strong> {{ project.end_date }}</p>
+                    {% endif %}
+                    <div class="d-flex gap-2 mt-2">
+                        <a href="#" class="btn btn-success btn-sm">Просмотр</a>
+                        <a href="#" class="btn btn-primary btn-sm">Редактировать</a>
+                        <a href="#" class="btn btn-danger btn-sm">Удалить</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="alert alert-secondary">Проекты не найдены</div>
+        {% endfor %}
+
+        {% if is_paginated %}
+            {% include 'partial/pagination.html' %}
+        {% endif %}
+    </div>
+{% endblock %}
