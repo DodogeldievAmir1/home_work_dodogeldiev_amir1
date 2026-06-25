@@ -1,8 +1,9 @@
 from django.urls import path
-from to_do_lst.views import ProjectListView,TaskDetailView, TaskInProjectCreateView,TaskUpdateView, TaskDeleteView
+from to_do_lst.views import ProjectListView,TaskDetailView, TaskInProjectCreateView,TaskUpdateView, TaskDeleteView, ProjectDetailView
 
 urlpatterns = [
     path('', ProjectListView.as_view(), name='project_list'),
+    path('projects/<int:pk>/', ProjectDetailView.as_view(), name='project_detail'),
 
     path('projects/<int:pk>/tasks/create/', TaskInProjectCreateView.as_view(), name='task_create'),
     path('tasks/<int:pk>/', TaskDetailView.as_view(), name='task_detail'),

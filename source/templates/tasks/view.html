@@ -16,8 +16,8 @@
                 <p><strong>Подробное описание:</strong></p>
                 <p style="white-space: pre-wrap;">{{ task.description }}</p>
                 <div class="d-flex gap-2">
-                    <a href="{% url 'list' %}" class="btn btn-secondary">Назад</a>
-                    <a href="{% url 'delete_task' task.id %}" class="btn btn-danger">Удалить</a>
+                    <a href="{% url 'project_list' %}" class="btn btn-secondary">Назад</a>
+                    <a href="{% url 'task_delete' task.id %}" class="btn btn-danger">Удалить</a>
                 </div>
             </div>
         </div>

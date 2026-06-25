@@ -1,6 +1,6 @@
 from django.db.models import Q
 from django.utils.http import urlencode
-from django.views.generic import ListView
+from django.views.generic import ListView, DetailView
 
 from to_do_lst.forms import SimpleSearchForm
 from to_do_lst.models import Project
@@ -43,3 +43,8 @@ class ProjectListView(ListView):
             context['query'] = urlencode({'search': self.search_value})
             context['search'] = self.search_value
         return context
+
+class ProjectDetailView(DetailView):
+    model = Project
+    template_name = 'projects/project_detail.html'
+    context_object_name = 'project'

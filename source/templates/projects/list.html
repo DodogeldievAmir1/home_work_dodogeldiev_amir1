@@ -29,7 +29,7 @@
                         <p class="mb-2"><strong>Дата окончания:</strong> {{ project.end_date }}</p>
                     {% endif %}
                     <div class="d-flex gap-2 mt-2">
-                        <a href="#" class="btn btn-success btn-sm">Просмотр</a>
+                        <a href="{% url 'project_detail' project.pk %}" class="btn btn-success btn-sm">Просмотр</a>
                         <a href="#" class="btn btn-primary btn-sm">Редактировать</a>
                         <a href="#" class="btn btn-danger btn-sm">Удалить</a>
                     </div>
