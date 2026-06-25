@@ -3,7 +3,7 @@ from django.views.generic import View, TemplateView, FormView
 from django.urls import reverse
 
 from to_do_lst.models.task import Task
-from .forms import TaskForm
+from to_do_lst.forms import TaskForm
 
 
 class TaskListView(TemplateView):
