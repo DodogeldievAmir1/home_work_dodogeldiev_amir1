@@ -1,7 +1,7 @@
 from django.db.models import Q
-from django.urls import reverse
+from django.urls import reverse, reverse_lazy
 from django.utils.http import urlencode
-from django.views.generic import ListView, DetailView, CreateView
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
 from to_do_lst.forms import SimpleSearchForm, ProjectForm
 from to_do_lst.models import Project
@@ -12,7 +12,7 @@ class ProjectListView(ListView):
     template_name = 'projects/project_list.html'
     context_object_name = 'projects'
     paginate_by = 5
-    paginate_orphans = 1
+    paginate_orphans = 0
     ordering = ['-created_at']
 
     def get(self, request, *args, **kwargs):
@@ -57,3 +57,18 @@ class ProjectCreateView(CreateView):
 
     def get_success_url(self):
         return reverse('project_detail', kwargs={'pk': self.object.pk})
+
+class ProjectUpdateView(UpdateView):
+    model = Project
+    template_name = 'projects/project_update.html'
+    form_class = ProjectForm
+    context_object_name = 'project'
+
+    def get_success_url(self):
+        return reverse('project_detail', kwargs={'pk': self.object.pk})
+
+class ProjectDeleteView(DeleteView):
+    model = Project
+    template_name = 'projects/project_delete.html'
+    context_object_name = 'project'
+    success_url = reverse_lazy('project_list')
