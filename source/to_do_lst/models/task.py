@@ -12,8 +12,6 @@ class Task(BaseModel):
         on_delete=models.CASCADE,
         related_name='tasks',
         verbose_name='Проект',
-        null=True,
-        blank=True
     )
 
     class Meta:
