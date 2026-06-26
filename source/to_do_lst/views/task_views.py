@@ -33,14 +33,14 @@ class TaskUpdateView(UpdateView):
 
 class TaskDeleteView(DeleteView):
     model = Task
-    template_name = 'tasks/update.html'
+    template_name = 'tasks/delete.html'
     context_object_name = 'task'
 
     def get_queryset(self):
         return Task.objects.filter(is_deleted=False)
 
     def get_success_url(self):
-        return reverse_lazy('project_detail', kwargs={'pk': self.object.pk})
+        return reverse('project_detail', kwargs={'pk': self.object.project.pk})
 
     def delete(self, request, *args, **kwargs):
         self.object = self.get_object()

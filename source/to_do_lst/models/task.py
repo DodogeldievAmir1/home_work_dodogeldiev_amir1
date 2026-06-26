@@ -12,7 +12,7 @@ class Task(BaseModel):
         on_delete=models.CASCADE,
         related_name='tasks',
         verbose_name='Проект',
-    ),
+    )
     is_deleted = models.BooleanField(default=False,verbose_name='Удалён')
 
     class Meta:
