@@ -42,8 +42,12 @@ class TaskDeleteView(DeleteView):
     def get_success_url(self):
         return reverse('project_detail', kwargs={'pk': self.object.project.pk})
 
-    def delete(self, request, *args, **kwargs):
-        self.object = self.get_object()
+    # def delete(self, request, *args, **kwargs):
+    #     self.object = self.get_object()
+    #     self.object.is_deleted = True
+    #     self.object.save()
+    #     return redirect(self.get_success_url())
+    def form_valid(self, form):
         self.object.is_deleted = True
         self.object.save()
         return redirect(self.get_success_url())

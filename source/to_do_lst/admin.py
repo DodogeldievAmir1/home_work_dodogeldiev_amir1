@@ -3,10 +3,10 @@ from to_do_lst.models import Task, Status, Type, Project
 
 
 class TaskAdmin(admin.ModelAdmin):
-    list_display = ['id', 'summary', 'status', 'is_deleted', 'created_at', 'updated_at']
-    list_filter = ['status', 'is_deleted']
+    list_display = ['id', 'summary', 'status', 'project', 'is_deleted', 'created_at', 'updated_at']
+    list_filter = ['status', 'project', 'is_deleted']
     search_fields = ['summary']
-    fields = ['summary', 'description', 'status', 'types', 'created_at', 'updated_at']
+    fields = ['project', 'summary', 'description', 'status', 'types', 'created_at', 'updated_at']
     readonly_fields = ['created_at', 'updated_at']
 
 class StatusAdmin(admin.ModelAdmin):
