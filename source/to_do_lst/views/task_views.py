@@ -1,54 +1,52 @@
-from django.shortcuts import render, redirect, get_object_or_404
-from django.views.generic import View, TemplateView, FormView, CreateView
-from django.urls import reverse
+from django.shortcuts import redirect, get_object_or_404
+from django.views.generic import CreateView, DetailView, UpdateView, DeleteView
+from django.urls import reverse, reverse_lazy
 
 from to_do_lst.models import Task, Project
 from to_do_lst.forms import TaskForm
 
 
-class TaskDetailView(TemplateView):
+class TaskDetailView(DetailView):
+    model = Task
     template_name = 'tasks/view.html'
+    context_object_name = 'task'
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['task'] = get_object_or_404(Task, pk=self.kwargs['pk'])
-        return context
+    def get_queryset(self):
+        return Task.objects.filter(is_deleted=False)
 
-class TaskUpdateView(FormView):
+class TaskUpdateView(UpdateView):
+    model = Task
     template_name = 'tasks/update.html'
     form_class = TaskForm
+    context_object_name = 'task'
 
-    def dispatch(self, request, *args, **kwargs):
-        self.task = get_object_or_404(Task, pk=kwargs['pk'])
-        return super().dispatch(request, *args, **kwargs)
+    def get_queryset(self):
+        return Task.objects.filter(is_deleted=False)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['task'] = self.task
+        context['back_url'] = reverse('task_detail',kwargs={'pk': self.object.pk})
         return context
 
-    def get_form_kwargs(self):
-        kwargs = super().get_form_kwargs()
-        kwargs['instance'] = self.task
-        return kwargs
+    def get_success_url(self):
+        return reverse('task_detail', kwargs={'pk': self.object.pk})
 
-    def form_valid(self, form):
-        self.task = form.save()
-        return super().form_valid(form)
+class TaskDeleteView(DeleteView):
+    model = Task
+    template_name = 'tasks/update.html'
+    context_object_name = 'task'
+
+    def get_queryset(self):
+        return Task.objects.filter(is_deleted=False)
 
     def get_success_url(self):
-        return reverse('task_detail', kwargs={'pk': self.task.pk})
+        return reverse_lazy('project_detail', kwargs={'pk': self.object.pk})
 
-class TaskDeleteView(View):
-    def get(self, request, pk):
-        task = get_object_or_404(Task, pk=pk)
-        return render(request, 'tasks/delete.html', {'task': task})
-
-    def post(self, request, pk):
-        task = get_object_or_404(Task, pk=pk)
-        project_pk = task.project.pk
-        task.delete()
-        return redirect('project_detail', pk=project_pk)
+    def delete(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        self.object.is_deleted = True
+        self.object.save()
+        return redirect(self.get_success_url())
 
 class TaskInProjectCreateView(CreateView):
     model = Task
@@ -59,6 +57,10 @@ class TaskInProjectCreateView(CreateView):
         context = super().get_context_data(**kwargs)
         context['project'] = get_object_or_404(
             Project, pk=self.kwargs.get('pk')
+        )
+        context['back_url'] = reverse(
+            'project_detail',
+            kwargs={'pk': self.kwargs.get('pk')}
         )
         return context
 
