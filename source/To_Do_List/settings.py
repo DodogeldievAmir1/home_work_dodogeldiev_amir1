@@ -18,6 +18,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'to_do_lst',
+    'accounts',
 ]
 
 MIDDLEWARE = [
