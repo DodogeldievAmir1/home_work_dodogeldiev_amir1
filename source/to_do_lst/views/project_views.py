@@ -62,7 +62,7 @@ class ProjectCreateView(LoginRequiredMixin, CreateView):
     form_class = ProjectForm
 
     def get_success_url(self):
-        return reverse('project_detail', kwargs={'pk': self.object.pk})
+        return reverse('to_do_lst:project_detail', kwargs={'pk': self.object.pk})
 
 class ProjectUpdateView(LoginRequiredMixin, UpdateView):
     model = Project

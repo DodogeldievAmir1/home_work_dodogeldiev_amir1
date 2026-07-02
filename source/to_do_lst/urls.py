@@ -5,6 +5,8 @@ from to_do_lst.views import (
     ProjectCreateView, ProjectUpdateView, ProjectDeleteView
 )
 
+app_name = 'to_do_lst'
+
 urlpatterns = [
     path('', ProjectListView.as_view(), name='project_list'),
     path('projects/<int:pk>/', ProjectDetailView.as_view(), name='project_detail'),

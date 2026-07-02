@@ -88,6 +88,6 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-LOGIN_REDIRECT_URL = 'project_list'
+LOGIN_REDIRECT_URL = 'to_do_lst:project_list'
 LOGOUT_REDIRECT_URL = 'accounts:login'
 LOGIN_URL = 'accounts:login'

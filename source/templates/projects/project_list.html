@@ -4,14 +4,16 @@
     <div class="container mt-5">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1>Проекты</h1>
-            <a href="{% url 'project_create' %}" class="btn btn-success">Создать проект</a>
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'to_do_lst:project_create' %}" class="btn btn-success">Создать проект</a>
+            {% endif %}
         </div>
 
         <form action="" method="GET" class="d-flex gap-2 mb-4">
             {{ form.search }}
             <button type="submit" class="btn btn-primary">Найти</button>
             {% if search %}
-                <a href="{% url 'project_list' %}" class="btn btn-secondary">Сбросить</a>
+                <a href="{% url 'to_do_lst:project_list' %}" class="btn btn-secondary">Сбросить</a>
             {% endif %}
         </form>
 
@@ -29,9 +31,11 @@
                         <p class="mb-2"><strong>Дата окончания:</strong> {{ project.end_date }}</p>
                     {% endif %}
                     <div class="d-flex gap-2 mt-2">
-                        <a href="{% url 'project_detail' project.pk %}" class="btn btn-success btn-sm">Просмотр</a>
-                        <a href="{% url 'project_update' project.pk %}" class="btn btn-primary btn-sm">Редактировать</a>
-                        <a href="{% url 'project_delete' project.pk %}" class="btn btn-danger btn-sm">Удалить</a>
+                        <a href="{% url 'to_do_lst:project_detail' project.pk %}" class="btn btn-success btn-sm">Просмотр</a>
+                        {% if request.user.is_authenticated %}
+                            <a href="{% url 'to_do_lst:project_update' project.pk %}" class="btn btn-primary btn-sm">Редактировать</a>
+                            <a href="{% url 'to_do_lst:project_delete' project.pk %}" class="btn btn-danger btn-sm">Удалить</a>
+                        {% endif %}
                     </div>
                 </div>
             </div>

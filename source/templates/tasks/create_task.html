@@ -11,11 +11,8 @@
                             {% csrf_token %}
                             {{ form.as_p }}
                             <div class="d-flex justify-content-between mt-3">
-                                <a href="{% url 'project_list' %}"
-                                   class="btn btn-secondary">Отмена</a>
-                                <button type="submit" class="btn btn-success">
-                                    Создать
-                                </button>
+                                <a href="{% url 'to_do_lst:project_list' %}" class="btn btn-secondary">Отмена</a>
+                                <button type="submit" class="btn btn-success">Создать</button>
                             </div>
                         </form>
                     </div>

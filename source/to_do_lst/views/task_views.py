@@ -26,11 +26,11 @@ class TaskUpdateView(LoginRequiredMixin, UpdateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['back_url'] = reverse('task_detail',kwargs={'pk': self.object.pk})
+        context['back_url'] = reverse('to_do_lst:task_detail',kwargs={'pk': self.object.pk})
         return context
 
     def get_success_url(self):
-        return reverse('task_detail', kwargs={'pk': self.object.pk})
+        return reverse('to_do_lst:task_detail', kwargs={'pk': self.object.pk})
 
 class TaskDeleteView(LoginRequiredMixin, DeleteView):
     model = Task
@@ -41,7 +41,7 @@ class TaskDeleteView(LoginRequiredMixin, DeleteView):
         return Task.objects.filter(is_deleted=False)
 
     def get_success_url(self):
-        return reverse('project_detail', kwargs={'pk': self.object.project.pk})
+        return reverse('to_do_lst:project_detail', kwargs={'pk': self.object.project.pk})
 
     def form_valid(self, form):
         self.object.is_deleted = True
@@ -59,7 +59,7 @@ class TaskInProjectCreateView(LoginRequiredMixin, CreateView):
             Project, pk=self.kwargs.get('pk')
         )
         context['back_url'] = reverse(
-            'project_detail',
+            'to_do_lst:project_detail',
             kwargs={'pk': self.kwargs.get('pk')}
         )
         return context
@@ -71,6 +71,6 @@ class TaskInProjectCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         return reverse(
-            'project_detail',
+            'to_do_lst:project_detail',
             kwargs={'pk': self.object.project.pk}
         )
