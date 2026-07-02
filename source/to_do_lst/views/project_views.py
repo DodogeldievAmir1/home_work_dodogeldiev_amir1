@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
 from django.urls import reverse, reverse_lazy
 from django.utils.http import urlencode
@@ -55,7 +56,7 @@ class ProjectDetailView(DetailView):
         context['tasks'] = self.object.tasks.filter(is_deleted=False)
         return context
 
-class ProjectCreateView(CreateView):
+class ProjectCreateView(LoginRequiredMixin, CreateView):
     model = Project
     template_name = 'projects/project_create.html'
     form_class = ProjectForm
@@ -63,7 +64,7 @@ class ProjectCreateView(CreateView):
     def get_success_url(self):
         return reverse('project_detail', kwargs={'pk': self.object.pk})
 
-class ProjectUpdateView(UpdateView):
+class ProjectUpdateView(LoginRequiredMixin, UpdateView):
     model = Project
     template_name = 'projects/project_update.html'
     form_class = ProjectForm
@@ -72,7 +73,7 @@ class ProjectUpdateView(UpdateView):
     def get_success_url(self):
         return reverse('project_detail', kwargs={'pk': self.object.pk})
 
-class ProjectDeleteView(DeleteView):
+class ProjectDeleteView(LoginRequiredMixin, DeleteView):
     model = Project
     template_name = 'projects/project_delete.html'
     context_object_name = 'project'

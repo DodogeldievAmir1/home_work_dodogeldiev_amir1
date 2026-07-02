@@ -1,6 +1,7 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect, get_object_or_404
 from django.views.generic import CreateView, DetailView, UpdateView, DeleteView
-from django.urls import reverse, reverse_lazy
+from django.urls import reverse
 
 from to_do_lst.models import Task, Project
 from to_do_lst.forms import TaskForm
@@ -14,7 +15,7 @@ class TaskDetailView(DetailView):
     def get_queryset(self):
         return Task.objects.filter(is_deleted=False)
 
-class TaskUpdateView(UpdateView):
+class TaskUpdateView(LoginRequiredMixin, UpdateView):
     model = Task
     template_name = 'tasks/update.html'
     form_class = TaskForm
@@ -31,7 +32,7 @@ class TaskUpdateView(UpdateView):
     def get_success_url(self):
         return reverse('task_detail', kwargs={'pk': self.object.pk})
 
-class TaskDeleteView(DeleteView):
+class TaskDeleteView(LoginRequiredMixin, DeleteView):
     model = Task
     template_name = 'tasks/delete.html'
     context_object_name = 'task'
@@ -42,17 +43,12 @@ class TaskDeleteView(DeleteView):
     def get_success_url(self):
         return reverse('project_detail', kwargs={'pk': self.object.project.pk})
 
-    # def delete(self, request, *args, **kwargs):
-    #     self.object = self.get_object()
-    #     self.object.is_deleted = True
-    #     self.object.save()
-    #     return redirect(self.get_success_url())
     def form_valid(self, form):
         self.object.is_deleted = True
         self.object.save()
         return redirect(self.get_success_url())
 
-class TaskInProjectCreateView(CreateView):
+class TaskInProjectCreateView(LoginRequiredMixin, CreateView):
     model = Task
     template_name = 'tasks/create_task.html'
     form_class = TaskForm
